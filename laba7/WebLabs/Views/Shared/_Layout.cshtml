@@ -12,23 +12,8 @@
 <header>
     <nav class="container navbar navbar-expand-md navbar-dark site-nav gap-3" aria-label="Основное меню">
         <a class="navbar-brand badge text-bg-primary" asp-area="" asp-controller="Home" asp-action="Index">WebLabs</a>
-        <div class="navbar-nav flex-wrap">
-            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Lab 2</a>
-            <a class="nav-link" asp-area="" asp-controller="Product" asp-action="Index">Каталог</a>
-            <a class="nav-link" asp-area="Admin" asp-page="/Index">Администрирование</a>
-        </div>
-        <div class="ms-auto d-flex align-items-center gap-3">
-            <a class="nav-color text-decoration-none" asp-area="" asp-controller="Cart" asp-action="Index">0,00 руб. <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> (0)</a>
-            <div class="dropdown">
-                <button class="btn btn-sm btn-outline-light dropdown-toggle" data-bs-toggle="dropdown" type="button" aria-label="Меню пользователя">
-                    <img src="~/images/avatar.svg" width="28" height="28" alt="">
-                </button>
-                <div class="dropdown-menu dropdown-menu-end">
-                    <div class="dropdown-item-text"><img src="~/images/avatar.svg" width="34" height="34" alt=""> user@mail.ru</div>
-                    <a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
-                </div>
-            </div>
-        </div>
+        @await Component.InvokeAsync("Menu")
+        <partial name="_UserPartial" />
     </nav>
 </header>
 <main class="container page-content py-4">

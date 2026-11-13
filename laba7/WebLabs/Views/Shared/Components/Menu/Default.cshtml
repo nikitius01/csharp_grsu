@@ -1,0 +1,17 @@
+@model IReadOnlyList<MenuItem>
+
+<div class="navbar-nav flex-wrap">
+    @foreach (var item in Model)
+    {
+        var activeClass = item.Active ? "active" : "";
+        var current = item.Active ? "page" : null;
+        if (item.IsPage)
+        {
+            <a class="nav-link @activeClass" aria-current="@current" asp-area="@item.Area" asp-page="@item.Page">@item.Text</a>
+        }
+        else
+        {
+            <a class="nav-link @activeClass" aria-current="@current" asp-area="@item.Area" asp-controller="@item.Controller" asp-action="@item.Action">@item.Text</a>
+        }
+    }
+</div>
