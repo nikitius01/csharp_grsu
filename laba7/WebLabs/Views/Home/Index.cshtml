@@ -1,0 +1,46 @@
+@model DemoForm
+@{
+    ViewData["Title"] = "Главная";
+}
+<h1>@ViewData["Text"]</h1>
+<p class="text-body-secondary">ASP.NET Core MVC · лабораторная работа №7</p>
+<p><a href="/html-demo.html">Открыть исходную HTML-страницу</a> · <a asp-action="Hello">Hello World без макета</a></p>
+<h2>Список</h2>
+<ol type="A">
+    @for (var i = 1; i <= 4; i++)
+    {
+        <li>Элемент @i списка</li>
+    }
+</ol>
+<hr>
+<h2>Форма</h2>
+<p class="text-body-secondary">Для этой формы используйте вымышленные данные.</p>
+@if (ViewData["Submitted"] is string message)
+{
+    <p class="alert alert-success" role="status">@message</p>
+}
+<form asp-action="Index" method="post">
+    <div asp-validation-summary="All" role="alert"></div>
+    <fieldset class="mb-3">
+        <legend class="fs-6">Флажки</legend>
+        <div class="form-check"><input asp-for="Check1" class="form-check-input"><label asp-for="Check1" class="form-check-label">Чек-бокс 1</label></div>
+        <div class="form-check"><input asp-for="Check2" class="form-check-input"><label asp-for="Check2" class="form-check-label">Чек-бокс 2</label></div>
+    </fieldset>
+    <fieldset class="mb-3">
+        <legend class="fs-6">Вариант</legend>
+        @for (var i = 1; i <= 3; i++)
+        {
+            <div class="form-check form-check-inline">
+                <input asp-for="Choice" id="choice-@i" class="form-check-input" type="radio" value="@i">
+                <label class="form-check-label" for="choice-@i">Радио-@i</label>
+            </div>
+        }
+    </fieldset>
+    <div class="row mb-3"><label asp-for="Login" class="col-sm-2 col-form-label"></label><div class="col-sm-10"><input asp-for="Login" class="form-control" placeholder="Введите имя"></div></div>
+    <div class="row mb-3"><label asp-for="Password" class="col-sm-2 col-form-label"></label><div class="col-sm-10"><input id="Password" name="Password" type="password" class="form-control" autocomplete="new-password" placeholder="Введите пароль"></div></div>
+    <div class="row mb-3">
+        <label asp-for="SelectedItem" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10"><select asp-for="SelectedItem" asp-items="@(ViewData["List"] as SelectList)" class="form-select"></select></div>
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>

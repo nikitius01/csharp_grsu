@@ -1,0 +1,17 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Каталог";
+}
+<h1>Каталог</h1>
+<div class="row g-3">
+    @foreach (var product in Model)
+    {
+        <article class="col-sm-6 col-lg-4">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5">@product.Name</h2>
+                <p>@product.Description</p>
+                <p class="fw-semibold mb-0">@product.Price.ToString("0.00") руб.</p>
+            </div></div>
+        </article>
+    }
+</div>
