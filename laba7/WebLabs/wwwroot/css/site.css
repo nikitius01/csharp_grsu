@@ -1,0 +1,12 @@
+html { min-height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+header, footer { background-color: #343a40; }
+main { flex: 1; }
+.nav-color { color: rgba(255, 255, 255, .72); }
+.site-nav .nav-link.active { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+.site-footer a { color: rgba(255, 255, 255, .72); }
+.site-footer a:hover { color: #fff; }
+.page-content { max-width: 960px; }
+.account-panel { max-width: 32rem; }
+.field-validation-error, .validation-summary-errors { color: #a52834; }
+.validation-summary-valid { display: none; }
