@@ -1,0 +1,18 @@
+@page
+@model WebLabs.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+<section class="account-panel">
+    <h1>Регистрация</h1>
+    <form method="post">
+        <div asp-validation-summary="All" role="alert"></div>
+        <input asp-for="ReturnUrl" type="hidden">
+        <div class="mb-3"><label asp-for="Input.DisplayName" class="form-label"></label><input asp-for="Input.DisplayName" class="form-control" autocomplete="name" required></div>
+        <div class="mb-3"><label asp-for="Input.Email" class="form-label"></label><input asp-for="Input.Email" class="form-control" autocomplete="username" required></div>
+        <div class="mb-3"><label asp-for="Input.Password" class="form-label"></label><input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-describedby="password-hint" required><div id="password-hint" class="form-text">Минимум 6 символов.</div></div>
+        <div class="mb-3"><label asp-for="Input.ConfirmPassword" class="form-label"></label><input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" required></div>
+        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+        <a class="btn btn-link" asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Уже есть аккаунт</a>
+    </form>
+</section>
