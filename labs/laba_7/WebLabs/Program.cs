@@ -13,6 +13,8 @@ var sqlite = new SqliteConnectionStringBuilder(
     ?? throw new InvalidOperationException("Не задана строка подключения DefaultConnection."));
 sqlite.DataSource = Path.GetFullPath(sqlite.DataSource, builder.Environment.ContentRootPath);
 
+builder.Services.AddScoped<ScheduleService>();
+
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(sqlite.ToString()));
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {
@@ -49,7 +51,6 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapPost("/html-demo.html", () => Results.Redirect("/html-demo.html?submitted=1#demo-form"));
 app.MapRazorPages();
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
 

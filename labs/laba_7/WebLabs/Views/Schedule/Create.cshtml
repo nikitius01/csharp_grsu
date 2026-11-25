@@ -1,0 +1,22 @@
+@model LessonInput
+@{
+    ViewData["Title"] = "Добавить занятие";
+}
+<section class="editor-panel">
+    <a class="back-link" asp-action="Index">К расписанию</a>
+    <h1>Новое занятие</h1><p class="text-secondary">Добавь пару в свою учебную неделю.</p>
+    <form method="post" asp-action="Create">
+        <div asp-validation-summary="All" class="validation-summary-errors" role="alert"></div>
+        <div class="mb-3"><label asp-for="Subject" class="form-label"></label><input asp-for="Subject" class="form-control" placeholder="Например, программирование на C#" required maxlength="120"></div>
+        <div class="row g-3 mb-3">
+            <div class="col-sm-6"><label asp-for="Day" class="form-label"></label><select asp-for="Day" class="form-select">@for (var i = 0; i < ScheduleViewModel.Days.Length; i++) { <option value="@(i + 1)">@ScheduleViewModel.Days[i]</option> }</select></div>
+            <div class="col-sm-6"><label asp-for="Kind" class="form-label"></label><select asp-for="Kind" class="form-select">@foreach (var kind in ScheduleViewModel.Kinds) { <option>@kind</option> }</select></div>
+            <div class="col-sm-6"><label asp-for="StartsAt" class="form-label"></label><input asp-for="StartsAt" asp-format="{0:HH:mm}" class="form-control" type="time" required></div>
+            <div class="col-sm-6"><label asp-for="EndsAt" class="form-label"></label><input asp-for="EndsAt" asp-format="{0:HH:mm}" class="form-control" type="time" required></div>
+        </div>
+        <div class="mb-3"><label asp-for="Teacher" class="form-label"></label><input asp-for="Teacher" class="form-control" placeholder="Фамилия и инициалы" maxlength="100"></div>
+        <div class="mb-4"><label asp-for="Room" class="form-label"></label><input asp-for="Room" class="form-control" placeholder="Например, 304 · Ожешко, 22" maxlength="80"></div>
+        <button class="btn btn-primary" type="submit">Сохранить занятие</button>
+        <a class="btn btn-link" asp-action="Index">Отмена</a>
+    </form>
+</section>

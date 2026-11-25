@@ -1,0 +1,35 @@
+@model ScheduleViewModel
+@{
+    ViewData["Title"] = "Моё расписание";
+}
+<div class="page-heading"><div><span class="eyebrow">Учебная неделя</span><h1>Моё расписание</h1><p class="text-secondary">@Model.WeekCount занятий на неделе · повторяется каждую неделю</p></div><a class="btn btn-primary" asp-action="Create">Добавить занятие</a></div>
+@if (TempData["Notice"] is string notice)
+{
+    <div class="alert alert-success" role="status">@notice</div>
+}
+<nav class="day-tabs" aria-label="Дни недели">
+    <a class="@(Model.SelectedDay is null ? "selected" : "")" asp-action="Index">Вся неделя</a>
+    @for (var i = 0; i < ScheduleViewModel.Days.Length; i++)
+    {
+        <a class="@(Model.SelectedDay == i + 1 ? "selected" : "")" asp-action="Index" asp-route-day="@(i + 1)">@ScheduleViewModel.Days[i]</a>
+    }
+</nav>
+@if (Model.Lessons.Count == 0)
+{
+    <section class="empty-card"><i class="fa-regular fa-calendar" aria-hidden="true"></i><h2>Здесь пока нет занятий</h2><p>Добавь пару: укажи предмет, время и аудиторию.</p><a class="btn btn-primary" asp-action="Create">Добавить занятие</a></section>
+}
+@foreach (var day in Model.Lessons.GroupBy(x => x.Day))
+{
+    <section class="schedule-day">
+        <h2>@ScheduleViewModel.Days[day.Key - 1]<span>@day.Count() занятий</span></h2>
+        @foreach (var lesson in day)
+        {
+            <article class="lesson-row">
+                <div class="lesson-time"><strong>@lesson.StartsAt.ToString("HH:mm")</strong><span>@lesson.EndsAt.ToString("HH:mm")</span></div>
+                <div class="lesson-info"><span class="lesson-kind">@lesson.Kind</span><h3>@lesson.Subject</h3><p>@(string.IsNullOrEmpty(lesson.Teacher) ? "Преподаватель не указан" : lesson.Teacher) · @(string.IsNullOrEmpty(lesson.Room) ? "Аудитория не указана" : lesson.Room)</p></div>
+                <form asp-action="Delete" method="post"><input type="hidden" name="id" value="@lesson.Id"><button class="btn btn-sm btn-outline-secondary" type="submit" aria-label="Удалить занятие @lesson.Subject">Удалить</button></form>
+            </article>
+        }
+    </section>
+}
+<p class="text-secondary mt-4">Это твой личный план. <a href="https://www.grsu.by/e-raspisanie/student.html" target="_blank" rel="noopener noreferrer">Свериться с расписанием ГрГУ</a></p>
