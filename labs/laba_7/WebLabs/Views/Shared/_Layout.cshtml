@@ -3,30 +3,21 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@ViewData["Title"] — WebLabs</title>
+    <title>@ViewData["Title"] — Пары</title>
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
 </head>
 <body>
-<header>
-    <nav class="container navbar navbar-expand-md navbar-dark site-nav gap-3" aria-label="Основное меню">
-        <a class="navbar-brand badge text-bg-primary" asp-area="" asp-controller="Home" asp-action="Index">WebLabs</a>
+<header class="site-header">
+    <nav class="container navbar navbar-expand flex-wrap gap-3" aria-label="Основное меню">
+        <a class="brand" asp-area="" asp-controller="Home" asp-action="Index"><span class="brand-icon"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>Пары<span class="brand-caption">Личное расписание</span></a>
         @await Component.InvokeAsync("Menu")
         <partial name="_UserPartial" />
     </nav>
 </header>
-<main class="container page-content py-4">
-    @RenderBody()
-</main>
-<footer class="site-footer">
-    <nav class="container d-flex justify-content-end gap-3 py-3" aria-label="Социальные сети">
-        <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f fa-2x" aria-hidden="true"></i></a>
-        <a href="https://vk.com/" aria-label="ВКонтакте"><i class="fa-brands fa-vk fa-2x" aria-hidden="true"></i></a>
-        <a href="https://twitter.com/" aria-label="Twitter"><i class="fa-brands fa-twitter fa-2x" aria-hidden="true"></i></a>
-    </nav>
-</footer>
-<script src="~/lib/jquery/jquery.min.js"></script>
+<main class="container page-content">@RenderBody()</main>
+<footer class="site-footer"><div class="container footer-inner"><span>Пары · планируй свою учебную неделю</span><span>Лабораторная работа №7</span></div></footer>
 <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
 @await RenderSectionAsync("Scripts", required: false)
 </body>

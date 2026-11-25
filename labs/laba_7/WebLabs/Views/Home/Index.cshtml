@@ -1,46 +1,31 @@
-@model DemoForm
 @{
-    ViewData["Title"] = "Главная";
+    ViewData["Title"] = "Расписание без лишнего";
 }
-<h1>@ViewData["Text"]</h1>
-<p class="text-body-secondary">ASP.NET Core MVC · лабораторная работа №7</p>
-<p><a href="/html-demo.html">Открыть исходную HTML-страницу</a> · <a asp-action="Hello">Hello World без макета</a></p>
-<h2>Список</h2>
-<ol type="A">
-    @for (var i = 1; i <= 4; i++)
-    {
-        <li>Элемент @i списка</li>
-    }
-</ol>
-<hr>
-<h2>Форма</h2>
-<p class="text-body-secondary">Для этой формы используйте вымышленные данные.</p>
-@if (ViewData["Submitted"] is string message)
-{
-    <p class="alert alert-success" role="status">@message</p>
-}
-<form asp-action="Index" method="post">
-    <div asp-validation-summary="All" role="alert"></div>
-    <fieldset class="mb-3">
-        <legend class="fs-6">Флажки</legend>
-        <div class="form-check"><input asp-for="Check1" class="form-check-input"><label asp-for="Check1" class="form-check-label">Чек-бокс 1</label></div>
-        <div class="form-check"><input asp-for="Check2" class="form-check-input"><label asp-for="Check2" class="form-check-label">Чек-бокс 2</label></div>
-    </fieldset>
-    <fieldset class="mb-3">
-        <legend class="fs-6">Вариант</legend>
-        @for (var i = 1; i <= 3; i++)
-        {
-            <div class="form-check form-check-inline">
-                <input asp-for="Choice" id="choice-@i" class="form-check-input" type="radio" value="@i">
-                <label class="form-check-label" for="choice-@i">Радио-@i</label>
-            </div>
-        }
-    </fieldset>
-    <div class="row mb-3"><label asp-for="Login" class="col-sm-2 col-form-label"></label><div class="col-sm-10"><input asp-for="Login" class="form-control" placeholder="Введите имя"></div></div>
-    <div class="row mb-3"><label asp-for="Password" class="col-sm-2 col-form-label"></label><div class="col-sm-10"><input id="Password" name="Password" type="password" class="form-control" autocomplete="new-password" placeholder="Введите пароль"></div></div>
-    <div class="row mb-3">
-        <label asp-for="SelectedItem" class="col-sm-2 col-form-label"></label>
-        <div class="col-sm-10"><select asp-for="SelectedItem" asp-items="@(ViewData["List"] as SelectList)" class="form-select"></select></div>
+<section class="hero">
+    <div>
+        <span class="eyebrow">Твоя учебная неделя</span>
+        <h1>Все пары.<br>В одном месте.</h1>
+        <p class="hero-copy">Собери своё расписание: предметы, время, преподаватели и аудитории. Открой нужный день и спокойно планируй неделю.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" asp-controller="Schedule" asp-action="Index">Открыть расписание</a>
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a class="btn btn-outline-secondary" asp-area="Identity" asp-page="/Account/Register">Создать аккаунт</a>
+            }
+        </div>
+        <p class="small text-secondary mt-4">Личное расписание доступно после входа.</p>
     </div>
-    <button type="submit" class="btn btn-primary">Отправить</button>
-</form>
+    <div class="week-preview">
+        <div class="preview-heading"><span>Твой план на день</span><span class="preview-tag">Пример</span></div>
+        <div class="preview-lesson"><span>08:30<br><small>09:50</small></span><div><strong>Программирование на C#</strong><p>Лабораторная · аудитория 304</p></div></div>
+        <div class="preview-lesson"><span>10:05<br><small>11:25</small></span><div><strong>Основы кибербезопасности</strong><p>Лекция · аудитория 201</p></div></div>
+        <div class="preview-lesson"><span>11:40<br><small>13:00</small></span><div><strong>Математический анализ</strong><p>Практика · аудитория 112</p></div></div>
+        <p class="preview-note">Иллюстрация. Свои занятия ты добавишь сам.</p>
+    </div>
+</section>
+<section class="feature-grid">
+    <article><span class="feature-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span><h2>Неделя перед глазами</h2><p>Смотри все занятия или выбирай конкретный день.</p></article>
+    <article><span class="feature-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span><h2>Всё нужное о паре</h2><p>Предмет, тип занятия, преподаватель и аудитория.</p></article>
+    <article><span class="feature-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span><h2>Только твоё</h2><p>Расписание хранится в аккаунте и доступно после входа.</p></article>
+</section>
+<section class="source-card"><div><h2>Нужно расписание ГрГУ?</h2><p>Уточни актуальные пары на сайте университета и добавь их в свой план.</p></div><a class="btn btn-outline-secondary" href="https://www.grsu.by/e-raspisanie/student.html" target="_blank" rel="noopener noreferrer">Официальное расписание</a></section>
