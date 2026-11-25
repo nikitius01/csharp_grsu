@@ -2,7 +2,10 @@
 @{
     ViewData["Title"] = "Моё расписание";
 }
-<div class="page-heading"><div><span class="eyebrow">Учебная неделя</span><h1>Моё расписание</h1><p class="text-secondary">@Model.WeekCount занятий на неделе · повторяется каждую неделю</p></div><a class="btn btn-primary" asp-action="Create">Добавить занятие</a></div>
+<div class="page-heading"><div><span class="eyebrow">Учебная неделя</span><h1>Моё расписание</h1><p class="text-secondary">@Model.WeekCount занятий на неделе · повторяется каждую неделю</p></div><div class="schedule-actions">
+    <a class="btn btn-outline-secondary" asp-action="ExportPdf" asp-route-day="@Model.SelectedDay">Скачать PDF</a>
+    <a class="btn btn-primary" asp-action="Create">Добавить занятие</a>
+</div></div>
 @if (TempData["Notice"] is string notice)
 {
     <div class="alert alert-success" role="status">@notice</div>

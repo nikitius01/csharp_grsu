@@ -8,19 +8,30 @@ namespace WebLabs.Controllers;
 
 [Authorize]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class ScheduleController(ScheduleService schedule) : Controller
+public sealed class ScheduleController(ScheduleService schedule, SchedulePdfService pdf) : Controller
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
     public async Task<IActionResult> Index(int? day)
     {
-        if (day is < 1 or > 6) return BadRequest();
+        if (!ModelState.IsValid || day is < 1 or > 6) return BadRequest();
         var all = await schedule.GetAsync(UserId);
         return View(new ScheduleViewModel
         {
             SelectedDay = day, WeekCount = all.Count,
             Lessons = day.HasValue ? all.Where(x => x.Day == day).ToArray() : all
         });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> ExportPdf(int? day)
+    {
+        if (!ModelState.IsValid || day is < 1 or > 6) return BadRequest();
+        var all = await schedule.GetAsync(UserId);
+        var lessons = day.HasValue ? all.Where(x => x.Day == day).ToArray() : all;
+        var bytes = pdf.Create(lessons, day);
+        return File(bytes, "application/pdf",
+            day.HasValue ? $"schedule-day-{day.Value}.pdf" : "schedule-week.pdf");
     }
 
     [HttpGet]

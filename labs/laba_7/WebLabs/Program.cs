@@ -6,6 +6,8 @@ using WebLabs.DAL.Data;
 using WebLabs.DAL.Entities;
 using WebLabs.Services;
 
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
 var builder = WebApplication.CreateBuilder(args);
 
 var sqlite = new SqliteConnectionStringBuilder(
@@ -14,6 +16,7 @@ var sqlite = new SqliteConnectionStringBuilder(
 sqlite.DataSource = Path.GetFullPath(sqlite.DataSource, builder.Environment.ContentRootPath);
 
 builder.Services.AddScoped<ScheduleService>();
+builder.Services.AddSingleton<SchedulePdfService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(sqlite.ToString()));
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
